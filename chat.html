@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat JAOV</title>
+</head>
+<body>
+<h1>Chat Alumno-Bot JAOV</h1>
+<input id="mensaje" placeholder="Escribe tu mensaje">
+<button onclick="enviarMensaje()">Enviar</button>
+<div id="chatBox"></div>
+<script>
+async function enviarMensaje() {
+  const mensaje = document.getElementById('mensaje').value;
+  const response = await fetch('/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ alumno_id:1, modulo_id:1, mensaje })
+  });
+  const data = await response.json();
+  document.getElementById('chatBox').innerHTML += '<p>'+data.respuesta+'</p>';
+}
+</script>
+</body>
+</html>
